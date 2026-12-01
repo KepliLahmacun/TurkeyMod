@@ -1,0 +1,13 @@
+TUR_sefin_yolu_category = {
+	priority = 6
+	icon = tur_the_constitutional_arrows
+	picture = GFX_decision_cat_picture_constitutional_arrows
+
+	allowed = {
+		original_tag = TUR
+	}
+
+	visible = {
+		has_country_flag = TUR_ataturk_saved
+	}
+}

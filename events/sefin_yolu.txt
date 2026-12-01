@@ -1,0 +1,410 @@
+add_namespace = sefin_yolu
+
+# ==========================================================
+# 10 - Dolmabahce Mucizesi (Ataturk survives the 1938 crisis)
+# Fired by the "Cenevre Tedavisi" decision in the vanilla
+# TUR_the_fading_father_category.
+# ==========================================================
+country_event = {
+	id = sefin_yolu.10
+	title = sefin_yolu.10.t
+	desc = sefin_yolu.10.d
+	picture = GFX_report_event_tur_ataturk_impassioned_speech
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					has_active_mission = TUR_ataturk_health_worsening_crisis
+				}
+				remove_mission = TUR_ataturk_health_worsening_crisis
+			}
+			clr_country_flag = TUR_ataturk_getting_sickly
+			clear_variable = TUR_ataturk_sickness_factor_var
+			clear_variable = TUR_ataturk_treatment_cost_var
+			clear_variable = TUR_ataturk_treatment_effectiveness_var
+			clear_variable = TUR_ataturk_health_bar
+			set_variable = { var = TUR_ataturk_health_bar value = 4 }
+			set_country_flag = TUR_ataturk_saved
+			mark_focus_tree_layout_dirty = yes
+			if = {
+				limit = {
+					has_country_leader_with_trait = the_absentee_president
+				}
+				remove_country_leader_trait = the_absentee_president
+			}
+			if = {
+				limit = {
+					has_country_leader_with_trait = father_of_the_turks_1
+				}
+				swap_ruler_traits = {
+					remove = father_of_the_turks_1
+					add = father_of_the_turks
+				}
+			}
+			if = {
+				limit = {
+					has_country_leader_with_trait = father_of_the_turks_2
+				}
+				swap_ruler_traits = {
+					remove = father_of_the_turks_2
+					add = father_of_the_turks
+				}
+			}
+			if = {
+				limit = {
+					has_country_leader_with_trait = father_of_the_turks_3
+				}
+				swap_ruler_traits = {
+					remove = father_of_the_turks_3
+					add = father_of_the_turks
+				}
+			}
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+
+	option = {
+		name = sefin_yolu.10.a
+		add_ideas = TUR_sefin_yeni_yolu
+		add_stability = 0.10
+		add_war_support = 0.10
+		add_political_power = 100
+		custom_effect_tooltip = sefin_yolu_unlock_tt
+	}
+
+	option = {
+		name = sefin_yolu.10.b
+		add_ideas = TUR_sefin_yeni_yolu
+		add_stability = 0.15
+		add_political_power = 50
+		custom_effect_tooltip = sefin_yolu_unlock_tt
+	}
+}
+
+# ==========================================================
+# 11 - Atsiz'in Nutku
+# ==========================================================
+country_event = {
+	id = sefin_yolu.11
+	title = sefin_yolu.11.t
+	desc = sefin_yolu.11.d
+	picture = GFX_report_event_tur_political_rally
+
+	is_triggered_only = yes
+
+	option = {
+		name = sefin_yolu.11.a
+		add_ideas = TUR_turkcu_dernekler
+		add_war_support = 0.05
+		add_popularity = { ideology = kemalism popularity = 0.03 }
+		add_stability = -0.02
+	}
+
+	option = {
+		name = sefin_yolu.11.b
+		add_political_power = 50
+		add_stability = 0.03
+	}
+}
+
+# ==========================================================
+# 12 - Kizil Bayrak
+# ==========================================================
+country_event = {
+	id = sefin_yolu.12
+	title = sefin_yolu.12.t
+	desc = sefin_yolu.12.d
+	picture = GFX_report_event_generic_communist_congress
+
+	is_triggered_only = yes
+
+	option = {
+		name = sefin_yolu.12.a
+		add_ideas = TUR_halk_cepresi
+		add_popularity = { ideology = communism popularity = 0.05 }
+		add_stability = -0.05
+	}
+
+	option = {
+		name = sefin_yolu.12.b
+		add_popularity = { ideology = communism popularity = -0.04 }
+		add_stability = 0.03
+		add_war_support = 0.02
+	}
+}
+
+# ==========================================================
+# 13 - Ordu Fisildiyor (coup risk under low stability)
+# ==========================================================
+country_event = {
+	id = sefin_yolu.13
+	title = sefin_yolu.13.t
+	desc = sefin_yolu.13.d
+	picture = GFX_report_event_tur_military_affair
+
+	trigger = {
+		original_tag = TUR
+		has_country_flag = TUR_ataturk_saved
+		has_stability < 0.50
+		date > 1939.1.1
+	}
+
+	fire_only_once = yes
+
+	mean_time_to_happen = {
+		days = 180
+	}
+
+	option = {
+		name = sefin_yolu.13.a
+		add_stability = 0.05
+		add_political_power = -30
+	}
+
+	option = {
+		name = sefin_yolu.13.b
+		add_stability = -0.05
+		add_war_support = 0.05
+		army_experience = 15
+	}
+}
+
+# ==========================================================
+# 14 - Inonu'nun Mektubu
+# ==========================================================
+country_event = {
+	id = sefin_yolu.14
+	title = sefin_yolu.14.t
+	desc = sefin_yolu.14.d
+	picture = GFX_report_event_tur_inonu_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = sefin_yolu.14.a
+		add_ideas = TUR_cok_partili
+		add_popularity = { ideology = democratic popularity = 0.05 }
+		add_stability = 0.03
+	}
+
+	option = {
+		name = sefin_yolu.14.b
+		add_political_power = 60
+		add_popularity = { ideology = democratic popularity = -0.02 }
+	}
+}
+
+# ==========================================================
+# 15 - Kizil Darbe (communist coup resolution)
+# ==========================================================
+country_event = {
+	id = sefin_yolu.15
+	title = sefin_yolu.15.t
+	desc = sefin_yolu.15.d
+	picture = GFX_report_event_generic_military_parade
+
+	is_triggered_only = yes
+
+	option = {
+		name = sefin_yolu.15.a
+		TUR_mustafa_kemal_ataturk = {
+			remove_country_leader_role = {
+				ideology = despotism
+			}
+			remove_country_leader_role = {
+				ideology = seflc_lik
+			}
+			if = {
+				limit = {
+					is_unit_leader = yes
+				}
+				remove_unit_leader_role = yes
+			}
+		}
+		TUR_sefik_husnu = {
+			remove_country_leader_role = {
+				ideology = stalinism
+			}
+		}
+		add_country_leader_role = {
+			character = TUR_sefik_husnu
+			country_leader = {
+				expire = "1965.1.1"
+				ideology = stalinism
+				traits = {
+					reluctant_stalinist
+				}
+			}
+			promote_leader = yes
+		}
+		set_politics = {
+			ruling_party = communism
+			elections_allowed = no
+		}
+		set_cosmetic_tag = TUR_communism
+		add_ideas = TUR_darbe_sonrasi_kaos
+		add_stability = -0.20
+		add_war_support = 0.15
+	}
+
+	option = {
+		name = sefin_yolu.15.b
+		add_stability = -0.10
+		add_political_power = -50
+		add_popularity = { ideology = communism popularity = -0.05 }
+	}
+}
+
+# ==========================================================
+# 16 - Demir Yumruk: Direnis
+# ==========================================================
+country_event = {
+	id = sefin_yolu.16
+	title = sefin_yolu.16.t
+	desc = sefin_yolu.16.d
+	picture = GFX_report_event_generic_communist_congress
+
+	trigger = {
+		original_tag = TUR
+		has_country_flag = TUR_sy_path_demir
+		has_completed_focus = TUR_sy_polis_devleti
+		date > 1939.6.1
+		has_war = no
+	}
+
+	fire_only_once = yes
+
+	mean_time_to_happen = {
+		days = 180
+	}
+
+	option = {
+		name = sefin_yolu.16.a
+		add_stability = -0.05
+		add_war_support = 0.05
+		add_popularity = { ideology = communism popularity = -0.03 }
+		add_political_power = 30
+	}
+
+	option = {
+		name = sefin_yolu.16.b
+		add_stability = 0.06
+		add_popularity = { ideology = communism popularity = 0.02 }
+		add_political_power = -20
+	}
+}
+
+# ==========================================================
+# 17 - Kizil Elma: Moskova'nin Notasi
+# ==========================================================
+country_event = {
+	id = sefin_yolu.17
+	title = sefin_yolu.17.t
+	desc = sefin_yolu.17.d
+	picture = GFX_report_event_tur_inonu_diplomacy
+
+	trigger = {
+		original_tag = TUR
+		has_country_flag = TUR_sy_path_turan
+		has_completed_focus = TUR_sy_turan_cemiyetleri
+		date > 1939.3.1
+	}
+
+	fire_only_once = yes
+
+	mean_time_to_happen = {
+		days = 150
+	}
+
+	option = {
+		name = sefin_yolu.17.a
+		add_war_support = 0.08
+		add_stability = -0.04
+		add_political_power = 25
+	}
+
+	option = {
+		name = sefin_yolu.17.b
+		add_stability = 0.05
+		add_popularity = { ideology = kemalism popularity = -0.02 }
+		add_political_power = -10
+	}
+}
+
+# ==========================================================
+# 18 - Kizil Anadolu: Aga Isyani
+# ==========================================================
+country_event = {
+	id = sefin_yolu.18
+	title = sefin_yolu.18.t
+	desc = sefin_yolu.18.d
+	picture = GFX_report_event_tur_political_rally
+
+	trigger = {
+		original_tag = TUR
+		has_country_flag = TUR_sy_path_kizil
+		has_completed_focus = TUR_sy_toprak_reformu
+		date > 1939.3.1
+	}
+
+	fire_only_once = yes
+
+	mean_time_to_happen = {
+		days = 150
+	}
+
+	option = {
+		name = sefin_yolu.18.a
+		add_stability = -0.06
+		add_war_support = 0.05
+		add_popularity = { ideology = communism popularity = 0.03 }
+		add_political_power = 20
+	}
+
+	option = {
+		name = sefin_yolu.18.b
+		add_stability = 0.06
+		add_popularity = { ideology = communism popularity = -0.03 }
+		add_political_power = -25
+	}
+}
+
+# ==========================================================
+# 19 - Ikinci Kurulus: Ilk Secim
+# ==========================================================
+country_event = {
+	id = sefin_yolu.19
+	title = sefin_yolu.19.t
+	desc = sefin_yolu.19.d
+	picture = GFX_report_event_tur_political_rally
+
+	trigger = {
+		original_tag = TUR
+		has_country_flag = TUR_sy_path_inonu
+		has_completed_focus = TUR_sy_serbest_secim
+		date > 1940.1.1
+	}
+
+	fire_only_once = yes
+
+	mean_time_to_happen = {
+		days = 200
+	}
+
+	option = {
+		name = sefin_yolu.19.a
+		add_popularity = { ideology = democratic popularity = 0.05 }
+		add_stability = 0.06
+		add_political_power = -30
+	}
+
+	option = {
+		name = sefin_yolu.19.b
+		add_stability = -0.04
+		add_popularity = { ideology = democratic popularity = -0.04 }
+		add_political_power = 40
+	}
+}

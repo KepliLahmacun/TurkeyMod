@@ -1,0 +1,42 @@
+TUR_the_fading_father_category = {
+
+	TUR_sy_cenevre_tedavisi = {
+
+		icon = generic_research
+
+		allowed = {
+			original_tag = TUR
+		}
+
+		available = {
+			original_tag = TUR
+			has_country_flag = TUR_ataturk_getting_sickly
+			has_country_leader = {
+				character = TUR_mustafa_kemal_ataturk
+				ruling_only = yes
+			}
+			NOT = { has_country_flag = TUR_ataturk_saved }
+		}
+
+		cost = 125
+
+		fire_only_once = yes
+
+		visible = {
+			has_country_flag = TUR_ataturk_getting_sickly
+			has_country_leader = {
+				character = TUR_mustafa_kemal_ataturk
+				ruling_only = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 25
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = sefin_yolu_cenevre_tt
+			country_event = { id = sefin_yolu.10 }
+		}
+	}
+}
